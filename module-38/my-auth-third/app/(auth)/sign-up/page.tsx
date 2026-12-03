@@ -14,10 +14,6 @@ const SignUpPage = () => {
             password: String(data.password),
             callbackURL: "/",
         });
-        console.log(data.name);
-        console.log(data.email);
-        console.log(data.password);
-
         console.log(resData, error);
         // alert(`Form submitted with: ${JSON.stringify(data, null, 2)}`);
     };

@@ -1,6 +1,6 @@
 "use client";
 
-import { signUp } from "@/lib/auth-client";
+import { signIn } from "@/lib/auth-client";
 import { Button, Description, FieldError, Form, Input, Label, TextField } from "@heroui/react";
 
 const SingInPage = () => {
@@ -11,13 +11,15 @@ const SingInPage = () => {
     // Convert FormData to object
     const data = Object.fromEntries(formData.entries());
 
-    const { data:resData, error } = await signUp.email({
-      name: String(data.name),
+    const { data: resData, error } = await signIn.email({
       email: String(data.email),
       password: String(data.password),
+      // rememberMe: true,
+      callbackURL: '/',
+
     });
 
-    console.log(resData,error);
+    console.log(resData, error);
 
 
   };
