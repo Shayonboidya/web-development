@@ -7,6 +7,8 @@ import { Eye, EyeSlash } from "@gravity-ui/icons";
 import { useState } from "react";
 const SingInPage = () => {
   const [isVisible, setIsVisible] = useState(false);
+
+  
   const onSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -19,16 +21,6 @@ const SingInPage = () => {
       rememberMe: true,
       callbackURL: '/',
     });
-
-    // console.log(resData, error);
-
-    const signIn = async () => {
-      const data = await signIn.social({
-        provider: "google",
-      });
-    };
-
-
   };
 
   return (

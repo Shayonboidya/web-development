@@ -2,7 +2,6 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import dns from "node:dns/promises";
-// import { sendEmail } from "./email";
 dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
 
