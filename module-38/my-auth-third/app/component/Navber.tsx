@@ -6,28 +6,28 @@ import { signOut, useSession } from "@/lib/auth-client";
 export default function NavBer() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    const { data: session,isPending  } = useSession();
+    const { data: session, isPending } = useSession();
     // console.log("user serssion:", session);
 
-    if(isPending){
+    if (isPending) {
         return (<div className="flex flex-col items-center gap-2">
-        <Spinner size="sm" />
-        <span className="text-xs text-muted">Loading...</span>
-      </div>)
+            <Spinner size="sm" />
+            <span className="text-xs text-muted">Loading...</span>
+        </div>)
     }
 
 
     const navLinks = <>
         <li>
-            <Link href="#">Features</Link>
+            <Link href="features">Features</Link>
         </li>
         <li>
-            <Link href="#" className="font-medium text-accent" aria-current="page">
+            <Link href="dashboard" className="font-medium text-accent" aria-current="page">
                 Dashboard
             </Link>
         </li>
         <li>
-            <Link href="#">Pricing</Link>
+            <Link href="pricing">Pricing</Link>
         </li>
     </>
 

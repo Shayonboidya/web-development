@@ -15,7 +15,7 @@ const SingInPage = () => {
     // Convert FormData to object
     const data = Object.fromEntries(formData.entries());
 
-    const { data: resData, error } = await signIn.email({
+    await signIn.email({
       email: String(data.email),
       password: String(data.password),
       rememberMe: true,
@@ -146,22 +146,22 @@ const SingInPage = () => {
 
       {/* Divider */}
       <div className="relative flex items-center">
-        <div className="flex-grow border-t border-default-200" />
+        <div className="grow border-t border-default-200" />
         <span className="mx-4 text-xs text-default-400">
           OR CONTINUE WITH
         </span>
-        <div className="flex-grow border-t border-default-200" />
+        <div className="grow border-t border-default-200" />
       </div>
       {/* Google Login */}
       <Button
         type="button"
         variant="secondary"
         className="w-full rounded-xl border border-default-200 bg-white font-semibold text-black hover:bg-gray-100"
-        onPress={async() => {
-          await signIn.social({
-            provider:"google",
-          })
-        }}
+        // onPress={async() => {
+        //   await signIn.social({
+        //     provider:"google",
+        //   })
+        // }}
       >
         <svg
           className="h-5 w-5"
