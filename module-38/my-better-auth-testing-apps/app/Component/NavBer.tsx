@@ -1,19 +1,24 @@
 "use client"
 import { useState } from "react";
 import { Link, Button, Spinner } from "@heroui/react";
-import { useSession } from "@/lib/auth-client";
+import { signOut, useSession } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 const NavBer = () => {
+    const router = useRouter();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    const { data: session } = useSession();
-    // console.log(session);
+    const { data: session, isPending } = useSession();
+    console.log(session);
 
-    // if(!session){
-    //     return(
-    //         <p>loadding...</p>
-    //     )
-    // }
+    if (isPending) {
+        return (
+            <div className="flex flex-col items-center gap-2">
+                <Spinner size="sm" />
+                <span className="text-xs text-muted">Nav loading...</span>
+            </div>
+        )
+    }
 
 
     const navLinks = <>
@@ -30,10 +35,21 @@ const NavBer = () => {
         </li>
     </>
 
+    const handelSignOut = async () => {
+        await signOut({
+            fetchOptions: {
+                onSuccess: () => {
+                    router.push("/sign-in"); // redirect to login page
+                },
+            },
+        })
+    }
+
     const navButton = <>
         {
-            session ? <>
+            session?.user ? <>
                 <h2>Welcome {session?.user?.name}</h2>
+                <Button onClick={() => handelSignOut()}>Sign Out</Button>
             </> : <>
                 <Link href="/sign-in">Login</Link>
                 <Link href="/sign-up">
