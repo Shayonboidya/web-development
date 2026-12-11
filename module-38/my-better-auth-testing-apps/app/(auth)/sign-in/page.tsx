@@ -1,30 +1,10 @@
 "use client";
 
+import SocialProvider from "@/app/Component/SocialProvider";
 import { signIn } from "@/lib/auth-client";
 import { Check, Eye, EyeSlash } from "@gravity-ui/icons";
 import { Button, Description, FieldError, Form, Input, Label, InputGroup, TextField } from "@heroui/react";
 import { useState } from "react";
-
-const GoogleIcon = ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-        <path
-            fill="#4285F4"
-            d="M21.35 12.22c0-.71-.06-1.39-.18-2.04H12v3.86h5.24a4.48 4.48 0 0 1-1.94 2.94v3.02h3.14c1.84-1.7 2.91-4.2 2.91-7.78Z"
-        />
-        <path
-            fill="#34A853"
-            d="M12 21.98c2.62 0 4.82-.87 6.43-2.36l-3.14-3.02c-.87.58-1.98.93-3.29.93-2.54 0-4.69-1.72-5.46-4.03H3.3v3.12A9.75 9.75 0 0 0 12 21.98Z"
-        />
-        <path
-            fill="#FBBC05"
-            d="M6.54 13.5A5.86 5.86 0 0 1 6.23 12c0-.52.1-1.02.31-1.5V7.38H3.3A9.75 9.75 0 0 0 2.25 12c0 1.58.38 3.08 1.05 4.62l3.24-3.12Z"
-        />
-        <path
-            fill="#EA4335"
-            d="M12 6.47c1.43 0 2.71.49 3.72 1.46l2.79-2.79A9.37 9.37 0 0 0 12 2.02a9.75 9.75 0 0 0-8.7 5.36l3.24 3.12C7.31 8.19 9.46 6.47 12 6.47Z"
-        />
-    </svg>
-);
 
 const SignInPage = () => {
 
@@ -127,6 +107,17 @@ const SignInPage = () => {
                 <FieldError />
             </TextField>
 
+
+            <p className="text-center text-sm text-default-500">
+                Forgate your{" "}
+                <a
+                    href="/changePassowrd"
+                    className="font-semibold text-primary hover:underline"
+                >
+                    password
+                </a>
+            </p>
+            
             {/* Submit */}
             <Button
                 type="submit"
@@ -135,7 +126,7 @@ const SignInPage = () => {
                 size="lg"
             >
                 <Check className="size-5" />
-                Create Account
+                Sign In
             </Button>
 
             {/* Divider */}
@@ -147,22 +138,10 @@ const SignInPage = () => {
                 <div className="h-px flex-1 bg-default-200" />
             </div>
 
-            {/* Google Login */}
-            <Button
-                type="button"
-                className="w-full font-medium"
-                variant="outline"
-                size="lg"
-                onPress={() =>
-                    signIn.social({
-                        provider: "google",
-                        callbackURL: "/dashboard",
-                    })
-                }
-            >
-                <GoogleIcon className="size-5" />
-                Continue with Google
-            </Button>
+            <SocialProvider></SocialProvider>
+
+
+
         </Form>
 
     );
