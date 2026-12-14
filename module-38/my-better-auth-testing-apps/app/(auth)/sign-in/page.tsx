@@ -111,7 +111,7 @@ const SignInPage = () => {
             <p className="text-center text-sm text-default-500">
                 Forgate your{" "}
                 <a
-                    href="/changePassowrd"
+                    href="/forgate-password"
                     className="font-semibold text-primary hover:underline"
                 >
                     password
