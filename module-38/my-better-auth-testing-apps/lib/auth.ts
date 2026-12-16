@@ -23,14 +23,14 @@ export const auth = betterAuth({
     emailAndPassword: {
         enabled: true,
         requireEmailVerification: true,
-        // sendResetPassword: ({ user, url }) => {
-        //     void resend.emails.send({
-        //         from: 'Acme <onboarding@example.com>',
-        //         to: user.email,
-        //         subject: 'Reset your password',
-        //         html: `Click <a href="${url}">here</a> to reset your password.`,
-        //     });
-        // },
+        sendResetPassword: async ({ user, url }) => {
+            void resend.emails.send({
+                from: 'Acme <onboarding@example.com>',
+                to: user.email,
+                subject: 'Reset your password',
+                html: `Click <a href="${url}">here</a> to reset your password.`,
+            });
+        },
     },
     emailVerification: {
         sendVerificationEmail: async ({ user, url }) => {
@@ -69,14 +69,4 @@ export const auth = betterAuth({
     database: mongodbAdapter(db, {
         client,
     }),
-
-    // emailVerification: {
-    //   sendVerificationEmail: async ( { user, url, token }, request) => {
-    //     void sendEmail({
-    //       to: user.email,
-    //       subject: "Verify your email address",
-    //       text: `Click the link to verify your email: ${url}`,
-    //     });
-    //   },
-    // },
 });

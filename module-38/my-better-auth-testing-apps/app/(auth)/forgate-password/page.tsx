@@ -1,6 +1,7 @@
 "use client";
+import { requestPasswordReset } from "@/lib/auth-client";
 import { Check, } from "@gravity-ui/icons";
-import { Button, FieldError, Form, Input, Label, TextField } from "@heroui/react";
+import { Button, FieldError, Form, Input, Label, TextField, toast } from "@heroui/react";
 
 
 const ForgatePasswordPage = () => {
@@ -9,8 +10,12 @@ const ForgatePasswordPage = () => {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
         const data = Object.fromEntries(formData.entries());
-
-        console.log('from forgate pasword page: ',data);
+        const {data:resData, error} = await requestPasswordReset({
+            email:data.email as string,
+            redirectTo:'/forgate-password',
+        })
+        toast.success("Your Password is reset successfully.")
+        // console.log('from forgate pasword page: ',resData,error);
     };
 
     return (
