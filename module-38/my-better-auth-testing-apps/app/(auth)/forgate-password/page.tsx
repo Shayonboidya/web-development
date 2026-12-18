@@ -2,20 +2,31 @@
 import { requestPasswordReset } from "@/lib/auth-client";
 import { Check, } from "@gravity-ui/icons";
 import { Button, FieldError, Form, Input, Label, TextField, toast } from "@heroui/react";
+import { string } from "better-auth";
 
 
 const ForgatePasswordPage = () => {
 
     const onSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
-        const formData = new FormData(e.currentTarget);
-        const data = Object.fromEntries(formData.entries());
-        const { data: resData, error } = await requestPasswordReset({
-            email: data.email as string,
-            redirectTo: '/forgate-password',
-        })
-        console.log('from forgate pasword page: ',resData,error);
-        toast.success("chack your email")
+        try {
+
+            const formData = new FormData(e.currentTarget);
+            const data = Object.fromEntries(formData.entries());
+            const { data: resData, error } = await requestPasswordReset({
+                email: data.email as string,
+                redirectTo: '/reset-password',
+            })
+            if (resData) {
+                toast.success(resData.message);
+            }
+            if (error) {
+                toast.danger(error.message);
+            }
+        } catch (error) {
+            toast.danger(error instanceof Error ? error.message : String(error));
+
+        }
     };
 
     return (

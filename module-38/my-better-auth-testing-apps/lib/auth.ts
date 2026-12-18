@@ -23,9 +23,10 @@ export const auth = betterAuth({
     emailAndPassword: {
         enabled: true,
         requireEmailVerification: true,
+        revokeSessionsOnPasswordReset: true,
         sendResetPassword: async ({ user, url }) => {
             void resend.emails.send({
-                from: 'Acme <onboarding@example.com>',
+                from: "Acme <onboarding@resend.dev>",
                 to: user.email,
                 subject: 'Reset your password',
                 html: `Click <a href="${url}">here</a> to reset your password.`,
