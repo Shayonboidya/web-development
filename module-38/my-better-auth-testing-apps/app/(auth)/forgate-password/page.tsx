@@ -10,12 +10,12 @@ const ForgatePasswordPage = () => {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
         const data = Object.fromEntries(formData.entries());
-        const {data:resData, error} = await requestPasswordReset({
-            email:data.email as string,
-            redirectTo:'/forgate-password',
+        const { data: resData, error } = await requestPasswordReset({
+            email: data.email as string,
+            redirectTo: '/forgate-password',
         })
-        toast.success("Your Password is reset successfully.")
-        // console.log('from forgate pasword page: ',resData,error);
+        console.log('from forgate pasword page: ',resData,error);
+        toast.success("chack your email")
     };
 
     return (

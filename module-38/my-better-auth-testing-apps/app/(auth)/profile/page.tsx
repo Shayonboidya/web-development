@@ -91,10 +91,19 @@ const ProfilePage = () => {
                     </Button>
                 </Fieldset.Actions>
             </Fieldset>
+            <div className="flex gap-2 p-3">
 
             <Link href="/changePassowrd">
-                Change Password
+                <Button>
+                    Change Password
+                </Button>
             </Link>
+            <Link href="/forgate-password">
+                <Button>
+                    forgate Password
+                </Button>
+            </Link>
+            </div>
         </Form>
     );
 };
